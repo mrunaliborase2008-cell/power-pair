@@ -1,0 +1,96 @@
+import type { Language } from './types';
+
+type Dict = Record<string, string>;
+
+const en: Dict = {
+  appTitle: 'AquaPulse',
+  tagline: 'Every Drop Matters. Every Voice Counts.',
+  navHome: 'Home',
+  navDashboard: 'Dashboard',
+  navSubmit: 'Submit Complaint',
+  navTrack: 'Track Complaint',
+  navMap: 'Live Water Map',
+  navAlerts: 'Water Alerts',
+  navBot: 'AquaBot AI',
+  navCommunity: 'Community',
+  navConservation: 'Conservation',
+  navAnalytics: 'Analytics',
+  navAdmin: 'Admin Panel',
+  navProfile: 'Profile & Settings',
+  signIn: 'Sign In',
+  signOut: 'Sign Out',
+  demoBanner: 'Demo Mode: Sample records are clearly labeled. New submissions save to the live database.',
+  submitNow: 'Report Water Issue',
+  trackNow: 'Track Complaint',
+  totalComplaints: 'Total Complaints',
+  pendingComplaints: 'Pending',
+  resolvedComplaints: 'Resolved',
+  activeAlerts: 'Active Alerts',
+  notifications: 'Notifications',
+  markAllRead: 'Mark all read',
+  noNotifications: 'You are all caught up!',
+};
+
+const hi: Dict = {
+  appTitle: 'एक्वापल्स (AquaPulse)',
+  tagline: 'हर बूंद मायने रखती है। हर आवाज़ गिनी जाती है।',
+  navHome: 'होम',
+  navDashboard: 'नागरिक डैशबोर्ड',
+  navSubmit: 'शिकायत दर्ज करें',
+  navTrack: 'शिकायत ट्रैक करें',
+  navMap: 'लाइव जल मानचित्र',
+  navAlerts: 'जल अलर्ट',
+  navBot: 'एक्वाबॉट AI',
+  navCommunity: 'समुदाय',
+  navConservation: 'जल संरक्षण',
+  navAnalytics: 'विश्लेषण',
+  navAdmin: 'एडमिन पैनल',
+  navProfile: 'प्रोफ़ाइल और सेटिंग्स',
+  signIn: 'लॉग इन',
+  signOut: 'लॉग आउट',
+  demoBanner: 'डेमो मोड: नमूना रिकॉर्ड स्पष्ट रूप से चिह्नित हैं। नई शिकायतें लाइव डेटाबेस में सहेजी जाती हैं।',
+  submitNow: 'पानी की समस्या दर्ज करें',
+  trackNow: 'शिकायत ट्रैक करें',
+  totalComplaints: 'कुल शिकायतें',
+  pendingComplaints: 'लंबित',
+  resolvedComplaints: 'हल की गईं',
+  activeAlerts: 'सक्रिय अलर्ट',
+  notifications: 'सूचनाएं',
+  markAllRead: 'सभी पढ़ा हुआ चिह्नित करें',
+  noNotifications: 'कोई नई सूचना नहीं है!',
+};
+
+const mr: Dict = {
+  appTitle: 'अ‍ॅक्वापल्स (AquaPulse)',
+  tagline: 'प्रत्येक थेंब महत्त्वाचा. प्रत्येक आवाज मोलाचा.',
+  navHome: 'मुख्यपृष्ठ',
+  navDashboard: 'नागरिक डॅशबोर्ड',
+  navSubmit: 'तक्रार नोंदवा',
+  navTrack: 'तक्रार ट्रॅक करा',
+  navMap: 'लाइव्ह जल नकाशा',
+  navAlerts: 'पाणी सूचना (Alerts)',
+  navBot: 'अ‍ॅक्वाबॉट AI',
+  navCommunity: 'समुदाय',
+  navConservation: 'जल संवर्धन',
+  navAnalytics: 'विश्लेषण',
+  navAdmin: 'प्रशासन पॅनेल',
+  navProfile: 'प्रोफाइल व सेटिंग्ज',
+  signIn: 'लॉग इन',
+  signOut: 'लॉग आउट',
+  demoBanner: 'डेमो मोड: नमुना नोंदी स्पष्टपणे दर्शविल्या आहेत. नवीन तक्रारी थेट डेटाबेसमध्ये जतन होतात.',
+  submitNow: 'पाण्याची तक्रार नोंदवा',
+  trackNow: 'तक्रार ट्रॅक करा',
+  totalComplaints: 'एकूण तक्रारी',
+  pendingComplaints: 'प्रलंबित',
+  resolvedComplaints: 'निराकरण झालेल्या',
+  activeAlerts: 'सक्रिय सूचना',
+  notifications: 'सूचना केंद्र',
+  markAllRead: 'सर्व वाचलेले करा',
+  noNotifications: 'कोणत्याही नवीन सूचना नाहीत!',
+};
+
+const dictionaries: Record<Language, Dict> = { en, hi, mr };
+
+export function t(lang: Language, key: string): string {
+  return dictionaries[lang]?.[key] || dictionaries.en[key] || key;
+}

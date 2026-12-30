@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-primary: #f4f9fc;
+    --bg-surface: #ffffff;
+    --bg-glass: rgba(255, 255, 255, 0.78);
+    --text-primary: #07192d;
+    --text-muted: #4b647d;
+    --border-color: rgba(14, 116, 144, 0.16);
+  }
+
+  .dark {
+    --bg-primary: #04101f;
+    --bg-surface: #07192d;
+    --bg-glass: rgba(9, 29, 51, 0.76);
+    --text-primary: #f0f9ff;
+    --text-muted: #94b3ce;
+    --border-color: rgba(56, 189, 248, 0.16);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px -10px rgba(6, 32, 58, 0.14);
+}
+
+.leaflet-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  z-index: 1;
+}
